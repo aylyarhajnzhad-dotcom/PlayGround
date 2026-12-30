@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a20">
+  <link rel="icon" href="data:,">
+  <title>Hafenfahrt — Hamburg Haulage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body class="intro">
+  <main id="game-shell">
+    <canvas id="game" aria-label="3D Hamburg truck driving game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Hafenfahrt home"><span class="brand-mark">H</span><span>HAFENFAHRT<small>HAMBURG HAULAGE</small></span></a>
+      <div class="top-center"><span class="live-dot"></span> FREIGHT RUN <b>·</b> HAMBURG</div>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="pin-icon">↗</span> ACTIVE CONTRACT <span class="contract-id">#HH-2048</span></div>
+      <h1>Port to Speicherstadt</h1>
+      <div class="mission-meta"><span>📦 &nbsp;Container freight</span><span>◷ &nbsp;04:30</span></div>
+      <div class="route-line"><span class="route-start"></span><div><b>Waltershof Terminal</b><small>START · HAMBURG HAFEN</small></div></div>
+      <div class="route-line destination"><span class="route-end"></span><div><b>Speicherstadt Depot</b><small>DELIVERY · 2.4 KM</small></div></div>
+      <div class="contract-pay"><span>CONTRACT VALUE</span><b>€ 2,450</b></div>
+    </section>
+    <section class="map-card glass" aria-label="Route map">
+      <div class="map-heading"><span>ROUTE OVERVIEW</span><span class="map-live"><i></i> LIVE</span></div>
+      <canvas id="minimap" width="220" height="160"></canvas>
+      <div class="map-foot"><span>HAMBURG, DE</span><span id="map-distance">2.4 KM TO GO</span></div>
+    </section>
+    <div class="speed-card glass"><div class="speed-readout"><strong id="speed">0</strong><span>km/h</span></div><div class="speed-rule"><i id="speed-fill"></i></div><div class="gear-row"><span>GEAR <b id="gear">N</b></span><span>ENGINE <b id="rpm">850</b> rpm</span></div></div>
+    <div class="objective glass" id="objective"><span class="objective-icon">↗</span><div><small>NEXT TURN</small><b id="turn-label">Head north on Hafenstraße</b></div><strong id="turn-distance">180<span>m</span></strong></div>
+    <div class="toast" id="toast">Delivery route loaded</div>
+    <div class="damage glass"><span>TRUCK CONDITION</span><div class="condition-bar"><i id="condition-fill"></i></div><b id="condition">100%</b></div>
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><i></i><kbd>SPACE</kbd><span>BRAKE</span><i></i><kbd>R</kbd><span>RESET</span></div>
+    <div class="touch-controls" aria-label="Touch driving controls"><button data-control="left">◀</button><button data-control="brake">▼</button><button data-control="gas">▲</button><button data-control="right">▶</button></div>
+    <div class="pause-indicator" id="pause-indicator">PAUSED <small>Press P to resume</small></div>
+    <div class="intro-overlay" id="intro">
+      <div class="intro-content">
+        <div class="intro-emblem">HF<span>✦</span></div>
+        <p class="intro-kicker">HAMBURG · GERMANY · 07:42 AM</p>
+        <h2>Every mile<br>moves the port.</h2>
+        <p class="intro-copy">Take the wheel on a morning run through the historic streets of Hamburg. Keep your cargo safe, mind the traffic, and deliver on time.</p>
+        <button class="start-button" id="start-button">START YOUR SHIFT <span>→</span></button>
+        <div class="intro-tags"><span>WASD / ARROWS TO DRIVE</span><span>·</span><span>SPACE TO BRAKE</span><span>·</span><span>P TO PAUSE</span></div>
+      </div>
+      <div class="intro-side"><span class="side-line"></span><span>53°32' N &nbsp; 9°58' E</span><span class="side-line"></span><span class="side-note">HANSEATIC CITY<br>EST. 1189</span></div>
+    </div>
+    <div class="delivery-overlay" id="delivery-overlay"><div class="delivery-box glass"><div class="delivery-seal">✓</div><p>CONTRACT COMPLETE</p><h2>Well driven.</h2><div class="delivery-stats"><span>DAMAGE <b id="final-damage">0%</b></span><span>TIME BONUS <b id="final-bonus">€ 0</b></span></div><button id="again-button">DRIVE ANOTHER RUN <span>→</span></button></div></div>
+    <div class="loading" id="loading">BUILDING YOUR ROUTE<span>· · ·</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
